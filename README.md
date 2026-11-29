@@ -12,7 +12,7 @@ Carrera de Ciencia de Datos e Inteligencia Artificial
 
 **De los datos a decisiones educativas más oportunas y responsables.**
 
-[📓 Abrir notebook principal](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [🚀 Abrir en Google Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [👥 Ver aportes individuales](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/REPORTES)
+[📓 Abrir notebook principal](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [🚀 Abrir en Google Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [👥 Ver aportes individuales](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/APORTES)
 
 </div>
 
@@ -99,7 +99,7 @@ El **Modelo A** predice la nota final con menor error en esta evaluación, mient
 
 **Paralelo:** CDDEIA-ELNO-4-2 · **Grupo:** D · **Período:** 2026–2027 CII
 
-Los aportes individuales se encuentran en [`REPORTES/`](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/REPORTES). El historial de GitHub permite consultar los cambios realizados en el repositorio, sin que el número de colaboradores por sí solo demuestre autoría de commits.
+Los aportes individuales se encuentran en [`APORTES/`](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/APORTES). El historial de GitHub permite consultar los cambios realizados en el repositorio, sin que el número de colaboradores por sí solo demuestre autoría de commits.
 
 ## 📁 Estructura actual del repositorio
 
