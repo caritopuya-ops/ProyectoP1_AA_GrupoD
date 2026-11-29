@@ -1,157 +1,144 @@
 <div align="center">
 
-#  Predicción del Rendimiento Académico
+# Predicción del Rendimiento Académico
+
 ### Proyecto del Primer Parcial · Aprendizaje Automático · Grupo D
 
 **Universidad de Guayaquil**  
 Facultad de Ciencias Matemáticas y Físicas  
 Carrera de Ciencia de Datos e Inteligencia Artificial
 
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
-![Colab](https://img.shields.io/badge/Google-Colab-F9AB00?logo=googlecolab&logoColor=black)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-Trabajo_colaborativo-181717?logo=github&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white) ![Colab](https://img.shields.io/badge/Google-Colab-F9AB00?logo=googlecolab&logoColor=black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-Trabajo_colaborativo-181717?logo=github&logoColor=white)
 
 **De los datos a decisiones educativas más oportunas y responsables.**
 
-[📓 Abrir notebook principal](ProyectoP1_AA_GrupoD.ipynb) · [🚀 Abrir en Google Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_AA_GrupoD.ipynb) · [👥 Ver aportes individuales](REPORTES/)
+[📓 Abrir notebook principal](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [🚀 Abrir en Google Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [👥 Ver aportes individuales](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/REPORTES)
 
 </div>
 
 ---
 
-##  Presentación del proyecto
+## Presentación del proyecto
 
-El objetivo de este trabajo es construir y evaluar un **pipeline de aprendizaje automático** que permita analizar el rendimiento académico de estudiantes y responder dos preguntas:
+El objetivo es construir y evaluar un **pipeline de aprendizaje automático** para analizar el rendimiento académico de estudiantes y responder dos preguntas:
 
-1. **¿Qué calificación final podría obtener un estudiante?** — *Regresión lineal múltiple*.
-2. **¿Es probable que el estudiante apruebe o repruebe?** — *Regresión logística*.
+1. **¿Qué calificación final podría obtener un estudiante?** Mediante **regresión lineal múltiple**.
+2. **¿Es probable que el estudiante apruebe o repruebe?** Mediante **regresión logística**.
 
-El proyecto tiene un enfoque **académico y preventivo**: las predicciones buscan orientar tutorías y apoyos oportunos, **no etiquetar ni sancionar estudiantes**. Los resultados deben interpretarse con sus limitaciones y nunca sustituir las decisiones de docentes y orientadores.
+El enfoque es académico y preventivo: las predicciones podrían orientar tutorías y apoyos oportunos, **no etiquetar ni sancionar estudiantes**. Son resultados de un conjunto de datos educativo y no sustituyen la evaluación de docentes u orientadores.
 
 ## 🗂️ Datos utilizados
 
 | Característica | Descripción |
 |---|---|
-| Dataset | **Student Performance / Student Alcohol Consumption** |
-| Archivo principal | [`student-mat.csv`](student-mat.csv) |
-| Asignatura del conjunto seleccionado | Matemáticas |
+| Dataset | Student Performance / Student Alcohol Consumption |
+| Archivo | [`student-mat.csv`](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/student-mat.csv) |
+| Asignatura | Matemáticas |
 | Observaciones | **395 estudiantes** |
 | Variables originales | **33 columnas** |
-| Variable objetivo numérica | **`G3`**: calificación final (0–20) |
-| Variable objetivo binaria | **`aprueba`**: 1 si `G3 ≥ 10`, 0 en caso contrario |
-| Fuente | [Kaggle — Student Alcohol Consumption](https://www.kaggle.com/datasets/uciml/student-alcohol-consumption) |
+| Objetivo de regresión | `G3`: calificación final, escala 0–20 |
+| Objetivo de clasificación | `aprueba = 1` si `G3 >= 10`; `0` en caso contrario |
+| Fuente | [Kaggle: Student Alcohol Consumption](https://www.kaggle.com/datasets/uciml/student-alcohol-consumption) |
 
-**Nota metodológica:** los datos originales no contienen valores faltantes; para el ejercicio se introduce un 5 % de faltantes aleatorios en `absences` y `studytime`, como solicita la consigna. El archivo original se conserva sin alterar.
+**Nota metodológica:** el CSV original no contiene valores nulos. Para demostrar imputación, se introdujeron de manera reproducible aproximadamente un 5 % de faltantes en cada variable `absences` y `studytime`. El archivo original no se modificó.
 
 ## 🔬 Metodología
 
 ```text
-Datos originales (student-mat.csv)
-             │
-             ▼
-  1. Análisis exploratorio
-     Estadísticas · Gráficos · Correlaciones
-             │
-             ▼
-  2. Preprocesamiento
-     Faltantes · Duplicados · IQR
-     Imputación · One-Hot · Escalado
-             │
-             ▼
-  3. Separación entrenamiento / prueba
-             80 % / 20 %
-             │
-       ┌─────┴─────┐
-       ▼           ▼
-  4. Regresión   5. Regresión
-     lineal         logística
-     G3             aprueba
-       │           │
-       ▼           ▼
-  MSE · RMSE · R²  Exactitud · Precisión · Recall
-       └─────┬─────┘
-             ▼
-  6. Interpretación técnica y ética
+Dataset original → Análisis exploratorio (EDA)
+                     ↓
+       División entrenamiento/prueba (80/20)
+                     ↓
+     Preprocesamiento dentro de Pipeline
+   (imputación, codificación One-Hot, escalado)
+                     ↓
+        ┌────────────┴────────────┐
+        ↓                         ↓
+  Regresión lineal           Regresión logística
+  Predicción de G3          Predicción de aprueba
+        ↓                         ↓
+   MSE · RMSE · R²        Exactitud · Precisión · Recall
+        └────────────┬────────────┘
+                     ↓
+       Interpretación técnica y ética
 ```
+
+Además, el trabajo incluye revisión de valores atípicos mediante IQR, evaluación de supuestos de regresión lineal y análisis complementario con Ridge y Lasso. Las transformaciones del `Pipeline` se ajustan únicamente con los datos de entrenamiento para evitar fuga de información.
 
 ### Modelos y evaluaciones
 
-- **Regresión lineal A:** incluye `G1` y `G2` para comparar el efecto de utilizar las calificaciones previas.
-- **Regresión lineal B:** excluye `G1` y `G2` para estudiar la posibilidad de alertas más tempranas.
-- **Regresión logística:** clasifica aprobación o reprobación **sin usar `G1`, `G2` ni `G3` como predictores**.
-- **Umbrales de clasificación:** comparación de `0.3`, `0.5` y `0.7`, considerando el costo de no detectar estudiantes en riesgo.
-- **Análisis complementario:** supuestos de regresión lineal y comparación opcional con **Ridge y Lasso**.
+- **Regresión lineal A:** utiliza `G1` y `G2` entre las variables explicativas.
+- **Regresión lineal B:** excluye `G1` y `G2`, para evaluar un escenario de predicción más temprana.
+- **Regresión logística:** estima si el estudiante aprueba, sin usar `G1`, `G2` o `G3` como predictores.
+- **Umbrales:** se comparan `0.3`, `0.5` y `0.7` para analizar el equilibrio entre alertas y estudiantes en riesgo no detectados.
+- **Regularización:** comparación complementaria con Ridge y Lasso.
 
-> **Sobre la fuga de datos:** las transformaciones del preprocesamiento deben aprenderse únicamente con el conjunto de entrenamiento, mediante `Pipeline` y `ColumnTransformer`. Además, el uso de `G1` y `G2` debe justificarse por el momento en que esas notas estarían disponibles.
+> **Interpretación:** disponer de notas anteriores suele aumentar la capacidad predictiva, pero condiciona en qué momento puede utilizarse el modelo. Las correlaciones no prueban causalidad.
+
+## 📊 Resultados principales
+
+En la partición de prueba del notebook integrado se obtuvieron los siguientes resultados de regresión lineal:
+
+| Modelo | MSE | RMSE | R² |
+|---|---:|---:|---:|
+| A: con `G1` y `G2` | 2.7692 | 1.6641 | 0.8565 |
+| B: sin `G1` y `G2` | 16.9075 | 4.1119 | 0.1237 |
+
+El **Modelo A** predice la nota final con menor error en esta evaluación, mientras que el **Modelo B** permite estudiar una intervención anterior a las calificaciones parciales, aunque con menor capacidad explicativa. Las métricas completas, los diagnósticos, la clasificación y sus gráficos están disponibles en el [notebook principal](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb).
 
 ## 👥 Integrantes y responsabilidades
 
-| Integrante | Área de contribución | Evidencia |
-|---|---|---|
-| **Caroline Yomaira Puya Gómez** | Análisis exploratorio (EDA) | [`REPORTES/`](REPORTES/) |
-| **Marvin Alex Galán Martínez** | Limpieza y preprocesamiento | [`REPORTES/`](REPORTES/) |
-| **Jeremy Freddy González Baquerizo** | Regresión lineal A/B y métricas | [`REPORTES/`](REPORTES/) |
-| **Jeremi Anthony Pincay Ramírez** | Regresión logística y umbrales | [`REPORTES/`](REPORTES/) |
-| **Angy Belén Soto Lozano** | Interpretación, conclusiones y ética | [`REPORTES/`](REPORTES/) |
-| **Jhon Franklin Mejía Castro** | Supuestos, Ridge/Lasso e integración | [`REPORTES/`](REPORTES/) |
+| Integrante | Responsabilidad |
+|---|---|
+| Caroline Yomaira Puya Gómez | Análisis exploratorio (EDA) |
+| Marvin Alex Galán Martínez | Preprocesamiento y `Pipeline` |
+| Jeremy Freddy González Baquerizo | Regresión lineal múltiple, modelos A y B |
+| Jeremi Anthony Pincay Ramírez | Regresión logística y análisis de umbrales |
+| Angy Belén Soto Lozano | Correlaciones, conclusiones y ética |
+| Jhon Franklin Mejía Castro | Supuestos estadísticos, Ridge/Lasso e integración |
 
 **Paralelo:** CDDEIA-ELNO-4-2 · **Grupo:** D · **Período:** 2026–2027 CII
 
+Los aportes individuales se encuentran en [`REPORTES/`](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/REPORTES). El historial de GitHub permite consultar los cambios realizados en el repositorio, sin que el número de colaboradores por sí solo demuestre autoría de commits.
 
-
-## 📁 Estructura del repositorio
+## 📁 Estructura actual del repositorio
 
 ```text
 ProyectoP1_AA_GrupoD/
-├── README.md                       # Presentación y guía del proyecto
-├── student-mat.csv                 # Dataset original
-├── ProyectoP1_AA_GrupoD.ipynb     # Notebook principal del grupo
-├── REPORTES/                       # Aportes individuales documentados
-└── presentacion/                   # Material
+├── README.md                         # Documentación del proyecto
+├── ProyectoP1_Paralelo_GrupoD.ipynb # Notebook final integrado
+├── student-mat.csv                   # Dataset original
+└── REPORTES/                         # Notebooks de aportes individuales
 ```
 
+## ▶️ Cómo ejecutar el proyecto
 
+**En Google Colab:**
+
+1. Abrir [el notebook desde GitHub en Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb).
+2. En el panel **Archivos** de Colab, subir `student-mat.csv` desde el repositorio. **La copia en GitHub no aparece automáticamente en el sistema de archivos de Colab**.
+3. Comprobar que `student-mat.csv` se encuentre en `/content/` y ejecutar **Entorno de ejecución → Ejecutar todas**.
+4. Confirmar que se generen las tablas, gráficos y métricas sin errores.
+
+**En JupyterLab:** colocar `ProyectoP1_Paralelo_GrupoD.ipynb` y `student-mat.csv` en la misma carpeta, abrir el notebook y ejecutar todas las celdas con un entorno que tenga `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy`, `scikit-learn` y `statsmodels`.
 
 ## 🔀 Colaboración y trazabilidad
 
-El grupo trabaja en el repositorio público y registra cambios con commits individuales. Antes de modificar archivos compartidos, cada integrante debe sincronizar su copia con la rama `main`.
+Los aportes de cada estudiante quedan identificados en `REPORTES/`. Para revisar su historial, consultar [Commits](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/commits/main). La integración no reemplaza la evidencia individual de las contribuciones.
 
-```powershell
-git pull origin main
-# Revisar y modificar solo la sección asignada
-git add REPORTES/NOMBRE_DEL_APORTE.ipynb
-git commit -m "Describir el aporte real realizado"
-git pull --rebase origin main
-git push origin main
-```
+## ⚖️ Consideraciones éticas
 
+Las predicciones tienen limitaciones: el conjunto de datos procede de un contexto educativo específico, las asociaciones no necesariamente son causales y podrían surgir sesgos si se aplicara el modelo a otras instituciones o poblaciones. Su uso debe limitarse al análisis académico y a la orientación educativa responsable.
 
+## 🤖 Uso de herramientas de IA
 
-## 🧭 Estado de la entrega
-
-| Componente | Qué se verificará |
-|---|---|
-| EDA | Distribuciones, correlaciones y tres hallazgos interpretados |
-| Preprocesamiento | Imputación, IQR, codificación y escalado dentro de un pipeline |
-| Regresión lineal | Modelos A y B, MSE/RMSE/R², cálculo manual y cinco supuestos |
-| Regresión logística | Métricas, tres umbrales y elección razonada |
-| Ética | Limitaciones, sesgos potenciales y uso responsable |
-| Colaboración | Commits verificables de los seis integrantes |
-| Defensa | Presentación y explicación del trabajo por todo el grupo |
-
-
-
-## ⚖️ Uso responsable de inteligencia artificial
-
-Para apoyar la organización, la revisión y la documentación del proyecto se utilizó asistencia de **ChatGPT**. Los integrantes deben verificar el código, reproducir los resultados, escribir sus interpretaciones con sus propias palabras y declarar en el notebook final el uso concreto de herramientas de IA, de acuerdo con la consigna docente. La autoría de los commits debe reflejar el trabajo realmente realizado por cada estudiante.
+Se utilizó **ChatGPT** como apoyo para la organización, revisión técnica y documentación del proyecto. Los resultados del notebook deben ser verificados por los integrantes, quienes son responsables de comprender sus secciones y describir sus contribuciones reales. Esta declaración se mantiene para cumplir la consigna académica.
 
 ## 📚 Referencias
 
-- Cortez, P., & Silva, A. (2008). *Using data mining to predict secondary school student performance*. Proceedings of the 5th Future Business Technology Conference (FUBUTEC 2008), 5–12.
-- UCI Machine Learning Repository. *Student Performance*. https://archive.ics.uci.edu/dataset/320/student+performance
-- scikit-learn developers. (s. f.). *User guide*. https://scikit-learn.org/stable/user_guide.html
+- Cortez, P., & Silva, A. (2008). *Using data mining to predict secondary school student performance*. En *Proceedings of the 5th Future Business Technology Conference* (pp. 5–12).
+- UCI Machine Learning Repository. [Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance).
+- Scikit-learn. [User guide](https://scikit-learn.org/stable/user_guide.html).
 
 ---
 
