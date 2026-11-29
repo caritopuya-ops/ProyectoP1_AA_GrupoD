@@ -27,7 +27,7 @@ El objetivo es construir y evaluar un **pipeline de aprendizaje automático** pa
 
 El enfoque es académico y preventivo: las predicciones podrían orientar tutorías y apoyos oportunos, **no etiquetar ni sancionar estudiantes**. Son resultados de un conjunto de datos educativo y no sustituyen la evaluación de docentes u orientadores.
 
-## 🗂️ Datos utilizados
+## Datos utilizados
 
 | Característica | Descripción |
 |---|---|
@@ -42,7 +42,7 @@ El enfoque es académico y preventivo: las predicciones podrían orientar tutor�
 
 **Nota metodológica:** el CSV original no contiene valores nulos. Para demostrar imputación, se introdujeron de manera reproducible aproximadamente un 5 % de faltantes en cada variable `absences` y `studytime`. El archivo original no se modificó.
 
-## 🔬 Metodología
+##  Metodología
 
 ```text
 Dataset original → Análisis exploratorio (EDA)
