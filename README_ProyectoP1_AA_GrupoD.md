@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎓 Predicción del Rendimiento Académico
+#  Predicción del Rendimiento Académico
 ### Proyecto del Primer Parcial · Aprendizaje Automático · Grupo D
 
 **Universidad de Guayaquil**  
@@ -21,7 +21,7 @@ Carrera de Ciencia de Datos e Inteligencia Artificial
 
 ---
 
-## 📌 Presentación del proyecto
+##  Presentación del proyecto
 
 El objetivo de este trabajo es construir y evaluar un **pipeline de aprendizaje automático** que permita analizar el rendimiento académico de estudiantes y responder dos preguntas:
 
