@@ -99,7 +99,7 @@ Datos originales (student-mat.csv)
 
 **Paralelo:** CDDEIA-ELNO-4-2 · **Grupo:** D · **Período:** 2026–2027 CII
 
-Cada aporte debe ser revisado y defendido por su autor. El historial de GitHub permite observar los cambios realmente realizados por cada integrante.
+
 
 ## 📁 Estructura del repositorio
 
@@ -109,30 +109,10 @@ ProyectoP1_AA_GrupoD/
 ├── student-mat.csv                 # Dataset original
 ├── ProyectoP1_AA_GrupoD.ipynb     # Notebook principal del grupo
 ├── REPORTES/                       # Aportes individuales documentados
-└── presentacion/                   # Material para la defensa, si se publica
+└── presentacion/                   # Material
 ```
 
-> Algunas carpetas o aportes pueden incorporarse progresivamente. La versión de entrega será la que esté publicada en la rama principal `main` al finalizar la integración.
 
-## ▶️ Cómo ejecutar el proyecto
-
-### Opción 1 — Google Colab (recomendada para la entrega)
-
-1. Abre el [notebook principal en Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_AA_GrupoD.ipynb).
-2. Si la ejecución utiliza una ruta local para el CSV, descarga `student-mat.csv` desde este repositorio y súbelo al entorno de Colab, o ajusta la lectura para usar una URL pública del archivo.
-3. Selecciona **Entorno de ejecución → Ejecutar todas**.
-4. Revisa las métricas, visualizaciones e interpretaciones antes de presentar resultados.
-
-### Opción 2 — JupyterLab
-
-```powershell
-git clone https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD.git
-cd ProyectoP1_AA_GrupoD
-```
-
-Abre `ProyectoP1_AA_GrupoD.ipynb` en JupyterLab y ejecuta todas las celdas. Utiliza un entorno Python con `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy`, `scikit-learn` y `statsmodels`.
-
-> Los notebooks de `REPORTES/` son contribuciones individuales. Según el directorio desde el que se ejecuten, puede ser necesario usar `../student-mat.csv` o colocar temporalmente una copia local del CSV junto al notebook. **No se debe duplicar el CSV dentro del repositorio.**
 
 ## 🔀 Colaboración y trazabilidad
 
@@ -147,10 +127,7 @@ git pull --rebase origin main
 git push origin main
 ```
 
-- Los commits deben corresponder a **contribuciones reales**, realizadas desde la cuenta de cada estudiante.
-- No utilizar `git push --force` sobre `main`.
-- Verificar las evidencias en el [historial de commits](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/commits/main).
-- Si aparece un conflicto de Git, resolverlo antes de continuar.
+
 
 ## 🧭 Estado de la entrega
 
@@ -164,8 +141,7 @@ git push origin main
 | Colaboración | Commits verificables de los seis integrantes |
 | Defensa | Presentación y explicación del trabajo por todo el grupo |
 
-**Fecha de entrega:** domingo **29 de noviembre de 2026, 18:00** (según el aula virtual).  
-**Importante:** el enlace del repositorio debe ser público y accesible para el docente.
+
 
 ## ⚖️ Uso responsable de inteligencia artificial
 
