@@ -12,7 +12,7 @@ Carrera de Ciencia de Datos e Inteligencia Artificial
 
 **De los datos a decisiones educativas más oportunas y responsables.**
 
-[📓 Abrir notebook principal](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [🚀 Abrir en Google Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [👥 Ver aportes individuales](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/APORTES)
+[📓 Abrir notebook principal](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [🚀 Abrir en Google Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb) · [👥 Ver aportes individuales](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/APORTES) · [📊 Ver presentación PowerPoint](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/PRESENTACION/ProyectoP1_GrupoD_Presentacion_Final.pptx)
 
 </div>
 
