@@ -63,7 +63,6 @@ Dataset original → Análisis exploratorio (EDA)
        Interpretación técnica y ética
 ```
 
-Además, el trabajo incluye revisión de valores atípicos mediante IQR, evaluación de supuestos de regresión lineal y análisis complementario con Ridge y Lasso. Las transformaciones del `Pipeline` se ajustan únicamente con los datos de entrenamiento para evitar fuga de información.
 
 ### Modelos y evaluaciones
 
@@ -75,7 +74,7 @@ Además, el trabajo incluye revisión de valores atípicos mediante IQR, evaluac
 
 > **Interpretación:** disponer de notas anteriores suele aumentar la capacidad predictiva, pero condiciona en qué momento puede utilizarse el modelo. Las correlaciones no prueban causalidad.
 
-## 📊 Resultados principales
+##  Resultados principales
 
 En la partición de prueba del notebook integrado se obtuvieron los siguientes resultados de regresión lineal:
 
@@ -111,30 +110,20 @@ ProyectoP1_AA_GrupoD/
 └── REPORTES/                         # Notebooks de aportes individuales
 ```
 
-## ▶️ Cómo ejecutar el proyecto
 
-**En Google Colab:**
+##  Colaboración y trazabilidad
 
-1. Abrir [el notebook desde GitHub en Colab](https://colab.research.google.com/github/caritopuya-ops/ProyectoP1_AA_GrupoD/blob/main/ProyectoP1_Paralelo_GrupoD.ipynb).
-2. En el panel **Archivos** de Colab, subir `student-mat.csv` desde el repositorio. **La copia en GitHub no aparece automáticamente en el sistema de archivos de Colab**.
-3. Comprobar que `student-mat.csv` se encuentre en `/content/` y ejecutar **Entorno de ejecución → Ejecutar todas**.
-4. Confirmar que se generen las tablas, gráficos y métricas sin errores.
+Los aportes de cada estudiante quedan identificados en `REPORTES/`. Para revisar su historial, consultar [Commits](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/commits/main). 
 
-**En JupyterLab:** colocar `ProyectoP1_Paralelo_GrupoD.ipynb` y `student-mat.csv` en la misma carpeta, abrir el notebook y ejecutar todas las celdas con un entorno que tenga `numpy`, `pandas`, `matplotlib`, `seaborn`, `scipy`, `scikit-learn` y `statsmodels`.
-
-## 🔀 Colaboración y trazabilidad
-
-Los aportes de cada estudiante quedan identificados en `REPORTES/`. Para revisar su historial, consultar [Commits](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/commits/main). La integración no reemplaza la evidencia individual de las contribuciones.
-
-## ⚖️ Consideraciones éticas
+##  Consideraciones éticas
 
 Las predicciones tienen limitaciones: el conjunto de datos procede de un contexto educativo específico, las asociaciones no necesariamente son causales y podrían surgir sesgos si se aplicara el modelo a otras instituciones o poblaciones. Su uso debe limitarse al análisis académico y a la orientación educativa responsable.
 
-## 🤖 Uso de herramientas de IA
+##  Uso de herramientas de IA
 
 Se utilizó **ChatGPT** como apoyo para la organización, revisión técnica y documentación del proyecto. Los resultados del notebook deben ser verificados por los integrantes, quienes son responsables de comprender sus secciones y describir sus contribuciones reales. Esta declaración se mantiene para cumplir la consigna académica.
 
-## 📚 Referencias
+##  Referencias
 
 - Cortez, P., & Silva, A. (2008). *Using data mining to predict secondary school student performance*. En *Proceedings of the 5th Future Business Technology Conference* (pp. 5–12).
 - UCI Machine Learning Repository. [Student Performance](https://archive.ics.uci.edu/dataset/320/student+performance).
