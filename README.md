@@ -72,7 +72,7 @@ Dataset original → Análisis exploratorio (EDA)
 - **Umbrales:** se comparan `0.3`, `0.5` y `0.7` para analizar el equilibrio entre alertas y estudiantes en riesgo no detectados.
 - **Regularización:** comparación complementaria con Ridge y Lasso.
 
-> **Interpretación:** disponer de notas anteriores suele aumentar la capacidad predictiva, pero condiciona en qué momento puede utilizarse el modelo. Las correlaciones no prueban causalidad.
+
 
 ##  Resultados principales
 
@@ -100,7 +100,7 @@ El **Modelo A** predice la nota final con menor error en esta evaluación, mient
 
 Los aportes individuales se encuentran en [`APORTES/`](https://github.com/caritopuya-ops/ProyectoP1_AA_GrupoD/tree/main/APORTES). El historial de GitHub permite consultar los cambios realizados en el repositorio, sin que el número de colaboradores por sí solo demuestre autoría de commits.
 
-## 📁 Estructura actual del repositorio
+##  Estructura actual del repositorio
 
 ```text
 ProyectoP1_AA_GrupoD/
